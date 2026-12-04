@@ -92,8 +92,8 @@ ul{list-style:none}
 .dish-grid--two{grid-template-columns:repeat(2,1fr)}
 .dish{padding:22px;border-left:1px solid var(--c-rule)}
 .dish:first-child{border-left:0}
-.dish__photo{aspect-ratio:1;background:var(--c-accent);border:1px solid var(--c-ink);overflow:hidden}
-.dish__photo img{display:block;width:100%;height:100%;object-fit:cover}
+.dish__photo{width:100%;max-width:100%;aspect-ratio:1;background:var(--c-accent);border:1px solid var(--c-ink);overflow:hidden}
+.dish__photo img{display:block;width:100%;height:100%;max-width:100%;object-fit:cover;object-position:center}
 .dish__head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:18px 0 6px}
 .dish__name{font-size:23px;font-weight:400}
 .dish__price{font-size:22px;font-style:italic;white-space:nowrap}
@@ -108,8 +108,8 @@ ul{list-style:none}
   .menu-col:nth-child(odd){padding-left:0;border-left:0;padding-right:var(--col-pad)}
   .menu-col:nth-child(3){grid-column:1/-1;padding:28px 0 0;border-top:1px solid var(--c-rule)}
   .dish-grid{grid-template-columns:1fr 1fr}
-  .dish-grid:not(.dish-grid--two) .dish:nth-child(3){grid-column:1/-1;display:grid;grid-template-columns:minmax(0,260px) 1fr;gap:0 22px;align-items:center;border-left:0;border-top:1px solid var(--c-rule)}
-  .dish-grid:not(.dish-grid--two) .dish:nth-child(3) .dish__head{margin-top:0}
+  .dish-grid:not(.dish-grid--two) .dish:nth-child(3){grid-column:1/-1;display:block;border-left:0;border-top:1px solid var(--c-rule)}
+  .dish-grid:not(.dish-grid--two) .dish:nth-child(3) .dish__photo{max-width:min(100%,520px);margin-inline:auto}
 }
 @media (max-width:640px){
   .menu-grid{grid-template-columns:1fr}
@@ -119,7 +119,7 @@ ul{list-style:none}
   .dish-grid,.dish-grid--two{grid-template-columns:1fr}
   .dish,.dish-grid:not(.dish-grid--two) .dish:nth-child(3){display:block;padding:18px;border-left:0;border-top:1px solid var(--c-rule)}
   .dish:first-child{border-top:0}
-  .dish__photo{aspect-ratio:16/10}
+  .dish__photo,.dish-grid:not(.dish-grid--two) .dish:nth-child(3) .dish__photo{max-width:100%;aspect-ratio:1}
 }
 @media print{.site-nav{display:none}}
 </style>
