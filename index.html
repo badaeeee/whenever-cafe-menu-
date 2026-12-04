@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Whenever Café Menu</title>
+<title>whenever café menu</title>
 <link rel="icon" type="image/png" href="logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,7 +18,7 @@
 
 /* 1. Tokens ---------------------------------------------------------------- */
 :root{
-  --c-bg:#f9f9f7; --c-ink:#141414; --c-muted:#5f5f5b; --c-rule:#141414; --c-hair:#cfcfca; --c-card:#fff; --c-accent:#f15a24;
+  --c-bg:#f9f97; --c-ink:#141414; --c-muted:#5f5f5b; --c-rule:#141414; --c-hair:#cfcfca; --c-card:#fff; --c-accent:#f15a24;
   --f-serif:"Lora",Georgia,"Times New Roman",serif;
   --gutter:clamp(20px,4vw,48px); --col-pad:clamp(18px,2.6vw,36px);
   --size-w:48px; /* width of one price column */
@@ -96,12 +96,27 @@ ul{list-style:none}
 .dish-grid--two{grid-template-columns:repeat(2,1fr)}
 .dish{padding:22px;border-left:1px solid var(--c-rule)}
 .dish:first-child{border-left:0}
-.dish__photo{aspect-ratio:1;background:var(--c-accent);border:1px solid var(--c-ink);overflow:hidden}
-.dish__photo img{display:block;width:100%;height:100%;object-fit:cover}
+.dish__photo{position:relative;aspect-ratio:1;background:var(--c-accent);border:1px solid var(--c-ink);overflow:hidden;cursor:zoom-in}
+.dish__photo img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .25s ease}
+@media (hover:hover){
+  .dish__photo:hover img{transform:scale(1.03)}
+}
 .dish__head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:18px 0 6px}
 .dish__name{font-size:23px;font-weight:400}
 .dish__price{font-size:22px;font-style:italic;white-space:nowrap}
 .dish__desc{font-size:12px;letter-spacing:.08em;text-transform:uppercase;line-height:1.6;color:var(--c-muted)}
+
+/* lightbox modal */
+.lightbox{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(20,20,20,.84);backdrop-filter:blur(3px)}
+.lightbox.is-open{display:flex}
+.lightbox__dialog{position:relative;width:100%;max-width:520px;background:var(--c-card);color:var(--c-ink);border:1px solid var(--c-rule);padding:18px;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+.lightbox__close{position:absolute;top:10px;right:10px;z-index:2;width:36px;height:36px;border:1px solid var(--c-ink);background:var(--c-card);color:var(--c-ink);font-family:inherit;font-size:22px;line-height:1;cursor:pointer;display:grid;place-items:center}
+.lightbox__img-wrap{aspect-ratio:1;background:var(--c-accent);border:1px solid var(--c-ink);overflow:hidden}
+.lightbox__img{display:block;width:100%;height:100%;object-fit:cover}
+.lightbox__meta{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:16px 0 6px}
+.lightbox__title{font-size:24px;font-weight:400}
+.lightbox__price{font-size:22px;font-style:italic;white-space:nowrap}
+.lightbox__desc{font-size:12px;letter-spacing:.08em;text-transform:uppercase;line-height:1.6;color:var(--c-muted)}
 
 /* site-footer */
 .site-footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 24px;padding-block:22px 40px;font-size:16px;font-weight:400;font-style:normal;color:var(--c-ink);text-decoration:none}
@@ -125,7 +140,7 @@ ul{list-style:none}
   .dish:first-child{border-top:0}
   .dish__photo{aspect-ratio:16/10}
 }
-@media print{.site-nav{display:none}}
+@media print{.site-nav,.lightbox{display:none}}
 </style>
 </head>
 <body>
@@ -252,13 +267,13 @@ ul{list-style:none}
       <h2 class="dish-section__title">Rice Meals</h2>
       <p class="dish-section__lead">Served over steamed rice.</p>
       <div class="dish-grid">
-        <article class="dish"><div class="dish__photo"><img src="Meals/chickenpastil.webp" alt="Chicken Pastil"></div>
+        <article class="dish"><div class="dish__photo" role="button" tabindex="0" aria-label="View Chicken Pastil photo"><img src="Meals/chickenpastil.webp" alt="Chicken Pastil"></div>
           <div class="dish__head"><h3 class="dish__name">Chicken Pastil</h3><span class="dish__price">₱114</span></div>
           <p class="dish__desc">Shredded savory chicken over steamed rice</p></article>
-        <article class="dish"><div class="dish__photo"><img src="Meals/porkadobo.webp" alt="Pork Adobo"></div>
+        <article class="dish"><div class="dish__photo" role="button" tabindex="0" aria-label="View Pork Adobo photo"><img src="Meals/porkadobo.webp" alt="Pork Adobo"></div>
           <div class="dish__head"><h3 class="dish__name">Pork Adobo</h3><span class="dish__price">₱139</span></div>
           <p class="dish__desc">Braised pork belly in soy-vinegar glaze</p></article>
-        <article class="dish"><div class="dish__photo"><img src="Meals/kilayen.webp" alt="Pork Kilayen"></div>
+        <article class="dish"><div class="dish__photo" role="button" tabindex="0" aria-label="View Pork Kilayen photo"><img src="Meals/kilayen.webp" alt="Pork Kilayen"></div>
           <div class="dish__head"><h3 class="dish__name">Pork Kilayen</h3><span class="dish__price">₱139</span></div>
           <p class="dish__desc">Kapampangan diced pork in vinegar &amp; spices</p></article>
       </div>
@@ -268,10 +283,10 @@ ul{list-style:none}
       <h2 class="dish-section__title">Sharing &amp; Snacks</h2>
       <p class="dish-section__lead">Good for the table.</p>
       <div class="dish-grid dish-grid--two">
-        <article class="dish"><div class="dish__photo"><img src="Meals/partybox.webp" alt="Whenever Party Box"></div>
+        <article class="dish"><div class="dish__photo" role="button" tabindex="0" aria-label="View Whenever Party Box photo"><img src="Meals/partybox.webp" alt="Whenever Party Box"></div>
           <div class="dish__head"><h3 class="dish__name">Whenever Party Box</h3><span class="dish__price">₱494</span></div>
           <p class="dish__desc">Criss cross fries, chicken nuggets, potato wedges</p></article>
-        <article class="dish"><div class="dish__photo"><img src="Meals/beefnachos.webp" alt="Beef Nachos"></div>
+        <article class="dish"><div class="dish__photo" role="button" tabindex="0" aria-label="View Beef Nachos photo"><img src="Meals/beefnachos.webp" alt="Beef Nachos"></div>
           <div class="dish__head"><h3 class="dish__name">Beef Nachos</h3><span class="dish__price">₱199</span></div>
           <p class="dish__desc">Crispy tortilla chips, seasoned beef, melted cheddar</p></article>
       </div>
@@ -283,6 +298,20 @@ ul{list-style:none}
   <span>whenever café</span>
   <span>Open daily 8:00 am – 11:00 pm at 3rd floor, One Crowne Plaza Bldg., Plaza Burgos, Guagua, Pampanga</span>
 </footer>
+
+<div class="lightbox" id="dishLightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle" hidden>
+  <div class="lightbox__dialog">
+    <button class="lightbox__close" type="button" id="lightboxClose" aria-label="Close photo">&times;</button>
+    <div class="lightbox__img-wrap">
+      <img class="lightbox__img" id="lightboxImg" src="" alt="">
+    </div>
+    <div class="lightbox__meta">
+      <h3 class="lightbox__title" id="lightboxTitle"></h3>
+      <span class="lightbox__price" id="lightboxPrice"></span>
+    </div>
+    <p class="lightbox__desc" id="lightboxDesc"></p>
+  </div>
+</div>
 
 <script>
   const navList = document.querySelector('.site-nav__list');
@@ -316,6 +345,58 @@ ul{list-style:none}
 
   window.addEventListener('scroll', updateActiveNav, { passive: true });
   updateActiveNav();
+
+  /* Dish image lightbox */
+  const lightbox = document.getElementById('dishLightbox');
+  const lightboxImg = document.getElementById('lightboxImg');
+  const lightboxTitle = document.getElementById('lightboxTitle');
+  const lightboxPrice = document.getElementById('lightboxPrice');
+  const lightboxDesc = document.getElementById('lightboxDesc');
+  const lightboxClose = document.getElementById('lightboxClose');
+  let lastTrigger = null;
+
+  function openLightbox(photoBox) {
+    const card = photoBox.closest('.dish');
+    const img = photoBox.querySelector('img');
+    if (!card || !img) return;
+
+    lastTrigger = photoBox;
+    lightboxImg.src = img.currentSrc || img.src;
+    lightboxImg.alt = img.alt;
+    lightboxTitle.textContent = card.querySelector('.dish__name')?.textContent || '';
+    lightboxPrice.textContent = card.querySelector('.dish__price')?.textContent || '';
+    lightboxDesc.textContent = card.querySelector('.dish__desc')?.textContent || '';
+
+    lightbox.hidden = false;
+    lightbox.classList.add('is-open');
+    document.body.style.overflow = 'hidden';
+    lightboxClose.focus();
+  }
+
+  function closeLightbox() {
+    lightbox.classList.remove('is-open');
+    lightbox.hidden = true;
+    document.body.style.overflow = '';
+    if (lastTrigger) lastTrigger.focus();
+  }
+
+  document.querySelectorAll('.dish__photo').forEach(photoBox => {
+    photoBox.addEventListener('click', () => openLightbox(photoBox));
+    photoBox.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openLightbox(photoBox);
+      }
+    });
+  });
+
+  lightboxClose.addEventListener('click', closeLightbox);
+  lightbox.addEventListener('click', e => {
+    if (e.target === lightbox) closeLightbox();
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && lightbox.classList.contains('is-open')) closeLightbox();
+  });
 </script>
 </body>
 </html>
