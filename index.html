@@ -10,8 +10,8 @@
 <style>
 /* ==========================================================================
    OOCSS / BEM structure
-1. Tokens (skin)      2. Base        3. Layout objects (l-)
-4. Components (block__element--modifier)       5. Responsive modifiers
+   1. Tokens (skin)      2. Base        3. Layout objects (l-)
+   4. Components (block__element--modifier)       5. Responsive modifiers
    Structure (layout, spacing) is kept apart from skin (colour, type, borders).
    ========================================================================== */
 
@@ -53,10 +53,7 @@ ul{list-style:none}
 .site-nav__list{display:flex;gap:4px 22px;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
 .site-nav__list::-webkit-scrollbar{display:none}
 .site-nav__link{display:block;padding:16px 0;font-size:15px;color:var(--c-muted);text-decoration:none}
-.site-nav__link.is-active{color:var(--c-ink);text-decoration:underline;text-underline-offset:6px}
-@media (hover:hover){
-  .site-nav__link:hover{color:var(--c-ink);text-decoration:underline;text-underline-offset:6px}
-}
+.site-nav__link:hover{color:var(--c-ink);text-decoration:underline;text-underline-offset:6px}
 
 /* menu-grid + menu-col: three-column board */
 .menu-grid{display:grid;grid-template-columns:repeat(3,1fr);margin-top:28px}
@@ -88,7 +85,6 @@ ul{list-style:none}
 
 /* dish-grid + dish: food cards */
 .dish-section{margin-top:8px;padding-block:40px 20px}
-.dish-group{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 64px)}
 .dish-section__title{font-size:clamp(30px,3.4vw,40px);font-weight:600;line-height:1.1;margin-bottom:6px}
 .dish-section__lead{margin-bottom:24px;font-size:14px;color:var(--c-muted)}
 .dish-grid{display:grid;grid-template-columns:repeat(3,1fr);margin-bottom:40px;border:1px solid var(--c-rule);background:var(--c-card)}
@@ -246,34 +242,30 @@ ul{list-style:none}
     </div>
   </div>
 
-  <section class="dish-section l-rule-top">
-    <div class="dish-group" id="rice-meals">
-      <h2 class="dish-section__title">Rice Meals</h2>
-      <p class="dish-section__lead">Served over steamed rice.</p>
-      <div class="dish-grid">
-        <article class="dish"><div class="dish__photo"><img src="Meals/chickenpastil.webp" alt="Chicken Pastil"></div>
-          <div class="dish__head"><h3 class="dish__name">Chicken Pastil</h3><span class="dish__price">₱114</span></div>
-          <p class="dish__desc">Shredded savory chicken over steamed rice</p></article>
-        <article class="dish"><div class="dish__photo"><img src="Meals/porkadobo.webp" alt="Pork Adobo"></div>
-          <div class="dish__head"><h3 class="dish__name">Pork Adobo</h3><span class="dish__price">₱139</span></div>
-          <p class="dish__desc">Braised pork belly in soy-vinegar glaze</p></article>
-        <article class="dish"><div class="dish__photo"><img src="Meals/kilayen.webp" alt="Pork Kilayen"></div>
-          <div class="dish__head"><h3 class="dish__name">Pork Kilayen</h3><span class="dish__price">₱139</span></div>
-          <p class="dish__desc">Kapampangan diced pork in vinegar &amp; spices</p></article>
-      </div>
+  <section class="dish-section l-rule-top" id="rice-meals">
+    <h2 class="dish-section__title">Rice Meals</h2>
+    <p class="dish-section__lead">Served over steamed rice.</p>
+    <div class="dish-grid">
+      <article class="dish"><div class="dish__photo"><img src="Meals/chickenpastil.webp" alt="Chicken Pastil"></div>
+        <div class="dish__head"><h3 class="dish__name">Chicken Pastil</h3><span class="dish__price">₱114</span></div>
+        <p class="dish__desc">Shredded savory chicken over steamed rice</p></article>
+      <article class="dish"><div class="dish__photo"><img src="Meals/porkadobo.webp" alt="Pork Adobo"></div>
+        <div class="dish__head"><h3 class="dish__name">Pork Adobo</h3><span class="dish__price">₱139</span></div>
+        <p class="dish__desc">Braised pork belly in soy-vinegar glaze</p></article>
+      <article class="dish"><div class="dish__photo"><img src="Meals/kilayen.webp" alt="Pork Kilayen"></div>
+        <div class="dish__head"><h3 class="dish__name">Pork Kilayen</h3><span class="dish__price">₱139</span></div>
+        <p class="dish__desc">Kapampangan diced pork in vinegar &amp; spices</p></article>
     </div>
 
-    <div class="dish-group" id="snacks">
-      <h2 class="dish-section__title">Sharing &amp; Snacks</h2>
-      <p class="dish-section__lead">Good for the table.</p>
-      <div class="dish-grid dish-grid--two">
-        <article class="dish"><div class="dish__photo"><img src="Meals/partybox.webp" alt="Whenever Party Box"></div>
-          <div class="dish__head"><h3 class="dish__name">Whenever Party Box</h3><span class="dish__price">₱494</span></div>
-          <p class="dish__desc">Criss cross fries, chicken nuggets, potato wedges</p></article>
-        <article class="dish"><div class="dish__photo"><img src="Meals/beefnachos.webp" alt="Beef Nachos"></div>
-          <div class="dish__head"><h3 class="dish__name">Beef Nachos</h3><span class="dish__price">₱199</span></div>
-          <p class="dish__desc">Crispy tortilla chips, seasoned beef, melted cheddar</p></article>
-      </div>
+    <h2 class="dish-section__title" id="snacks">Sharing &amp; Snacks</h2>
+    <p class="dish-section__lead">Good for the table.</p>
+    <div class="dish-grid dish-grid--two">
+      <article class="dish"><div class="dish__photo"><img src="Meals/partybox.webp" alt="Whenever Party Box"></div>
+        <div class="dish__head"><h3 class="dish__name">Whenever Party Box</h3><span class="dish__price">₱494</span></div>
+        <p class="dish__desc">Criss cross fries, chicken nuggets, potato wedges</p></article>
+      <article class="dish"><div class="dish__photo"><img src="Meals/beefnachos.webp" alt="Beef Nachos"></div>
+        <div class="dish__head"><h3 class="dish__name">Beef Nachos</h3><span class="dish__price">₱199</span></div>
+        <p class="dish__desc">Crispy tortilla chips, seasoned beef, melted cheddar</p></article>
     </div>
   </section>
 </main>
@@ -283,38 +275,5 @@ ul{list-style:none}
   <span>Open daily 8:00 am – 11:00 pm at 3rd floor, One Crowne Plaza Bldg., Plaza Burgos, Guagua, Pampanga</span>
 </footer>
 
-<script>
-  const navList = document.querySelector('.site-nav__list');
-  const navLinks = [...document.querySelectorAll('.site-nav__link')];
-  const sections = navLinks.map(link => document.querySelector(link.getAttribute('href'))).filter(Boolean);
-  let lastId = '';
-
-  function updateActiveNav() {
-    const offset = 110;
-    let current = sections[0];
-    for (const sec of sections) {
-      if (sec.getBoundingClientRect().top <= offset) current = sec;
-    }
-    if (window.innerHeight + window.scrollY >= document.body.offsetHeight - 4) {
-      current = sections[sections.length - 1];
-    }
-
-    const currentId = current ? current.id : '';
-    if (currentId === lastId) return;
-    lastId = currentId;
-
-    navLinks.forEach(link => {
-      const active = link.getAttribute('href') === '#' + currentId;
-      link.classList.toggle('is-active', active);
-      if (active && navList) {
-        const targetLeft = link.offsetLeft - (navList.clientWidth / 2) + (link.offsetWidth / 2);
-        navList.scrollTo({ left: targetLeft, behavior: 'smooth' });
-      }
-    });
-  }
-
-  window.addEventListener('scroll', updateActiveNav, { passive: true });
-  updateActiveNav();
-</script>
 </body>
 </html>
