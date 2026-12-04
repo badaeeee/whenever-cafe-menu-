@@ -284,8 +284,10 @@ ul{list-style:none}
 </footer>
 
 <script>
+  const navList = document.querySelector('.site-nav__list');
   const navLinks = [...document.querySelectorAll('.site-nav__link')];
   const sections = navLinks.map(link => document.querySelector(link.getAttribute('href'))).filter(Boolean);
+  let lastId = '';
 
   function updateActiveNav() {
     const offset = 110;
@@ -296,10 +298,18 @@ ul{list-style:none}
     if (window.innerHeight + window.scrollY >= document.body.offsetHeight - 4) {
       current = sections[sections.length - 1];
     }
+
+    const currentId = current ? current.id : '';
+    if (currentId === lastId) return;
+    lastId = currentId;
+
     navLinks.forEach(link => {
-      const active = current && link.getAttribute('href') === '#' + current.id;
+      const active = link.getAttribute('href') === '#' + currentId;
       link.classList.toggle('is-active', active);
-      if (active) link.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      if (active && navList) {
+        const targetLeft = link.offsetLeft - (navList.clientWidth / 2) + (link.offsetWidth / 2);
+        navList.scrollTo({ left: targetLeft, behavior: 'smooth' });
+      }
     });
   }
 
