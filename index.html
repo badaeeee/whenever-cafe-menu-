@@ -53,7 +53,8 @@ ul{list-style:none}
 .site-nav__list{display:flex;gap:4px 22px;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
 .site-nav__list::-webkit-scrollbar{display:none}
 .site-nav__link{display:block;padding:16px 0;font-size:15px;color:var(--c-muted);text-decoration:none}
-.site-nav__link:hover{color:var(--c-ink);text-decoration:underline;text-underline-offset:6px}
+.site-nav__link:hover,.site-nav__link[aria-current="true"]{color:var(--c-ink);text-decoration:underline;text-underline-offset:6px}
+.menu-group,.dish-section,#snacks{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 72px)}
 
 /* menu-grid + menu-col: three-column board */
 .menu-grid{display:grid;grid-template-columns:repeat(3,1fr);margin-top:28px}
@@ -274,6 +275,47 @@ ul{list-style:none}
   <span>whenever café</span>
   <span>Open daily 8:00 am – 11:00 pm at 3rd floor, One Crowne Plaza Bldg., Plaza Burgos, Guagua, Pampanga</span>
 </footer>
+
+<script>
+(function () {
+  var nav = document.querySelector(".site-nav");
+  var links = Array.prototype.slice.call(document.querySelectorAll(".site-nav__link"));
+
+  function heading(el) {
+    if (!el) return null;
+    if (/^H[1-3]$/.test(el.tagName)) return el;
+    return el.querySelector("h2, h3") || el;
+  }
+
+  function setCurrent(id) {
+    links.forEach(function (link) {
+      if (link.getAttribute("href") === "#" + id) link.setAttribute("aria-current", "true");
+      else link.removeAttribute("aria-current");
+    });
+  }
+
+  function scrollToId(id) {
+    var head = heading(document.getElementById(id));
+    if (!head) return;
+    var offset = nav.getBoundingClientRect().height + 16;
+    var top = head.getBoundingClientRect().top + window.pageYOffset - offset;
+    window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+    setCurrent(id);
+  }
+
+  links.forEach(function (link) {
+    link.addEventListener("click", function (event) {
+      var id = (link.getAttribute("href") || "").replace("#", "");
+      if (!document.getElementById(id)) return;
+      event.preventDefault();
+      if (history.pushState) history.pushState(null, "", "#" + id);
+      scrollToId(id);
+    });
+  });
+
+  if (location.hash.length > 1) scrollToId(location.hash.slice(1));
+})();
+</script>
 
 </body>
 </html>
