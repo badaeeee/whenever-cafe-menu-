@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>whenever café — menu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================================
+   OOCSS / BEM structure
+   1. Tokens (skin)      2. Base        3. Layout objects (l-)
+   4. Components (block__element--modifier)       5. Responsive modifiers
+   Structure (layout, spacing) is kept apart from skin (colour, type, borders).
+   ========================================================================== */
+
+/* 1. Tokens ---------------------------------------------------------------- */
+:root{
+  --c-bg:#f9f9f7; --c-ink:#141414; --c-muted:#5f5f5b; --c-rule:#141414; --c-hair:#cfcfca; --c-card:#fff; --c-accent:#f15a24;
+  --f-serif:"Lora",Georgia,"Times New Roman",serif;
+  --gutter:clamp(20px,4vw,48px); --col-pad:clamp(18px,2.6vw,36px);
+  --size-w:48px; /* width of one price column */
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--c-bg:#161615;--c-ink:#f3f2ee;--c-muted:#a3a29c;--c-rule:#f3f2ee;--c-hair:#3a3a37;--c-card:#1e1e1c;--c-accent:#ff7a45}
+}
+
+/* 2. Base ------------------------------------------------------------------ */
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px);scroll-behavior:smooth}
+body{margin:0;background:var(--c-bg);color:var(--c-ink);font-family:var(--f-serif);line-height:1.35;-webkit-text-size-adjust:100%}
+a{color:inherit}
+h1,h2,h3,p,ul{margin:0;padding:0}
+ul{list-style:none}
+:focus-visible{outline:2px solid var(--c-accent);outline-offset:3px}
+
+/* 3. Layout objects -------------------------------------------------------- */
+.l-container{max-width:1240px;margin-inline:auto;padding-inline:var(--gutter)}
+.l-rule-top{border-top:1px solid var(--c-rule)}
+.l-rule-bottom{border-bottom:1px solid var(--c-rule)}
+
+/* 4. Components ------------------------------------------------------------ */
+
+/* site-header */
+.site-header{padding-block:clamp(28px,5vw,56px) 20px}
+.site-header__inner{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px 32px}
+.site-header__brand{font-size:clamp(46px,9vw,92px);font-weight:400;line-height:.95;letter-spacing:-.02em}
+
+/* site-nav */
+.site-nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--c-bg)}
+.site-nav__list{display:flex;gap:4px 22px;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+.site-nav__list::-webkit-scrollbar{display:none}
+.site-nav__link{display:block;padding:16px 0;font-size:15px;color:var(--c-muted);text-decoration:none}
+.site-nav__link:hover{color:var(--c-ink);text-decoration:underline;text-underline-offset:6px}
+
+/* menu-grid + menu-col: three-column board */
+.menu-grid{display:grid;grid-template-columns:repeat(3,1fr);margin-top:28px}
+.menu-col{padding-inline:var(--col-pad);border-left:1px solid var(--c-rule)}
+.menu-col:first-child{padding-left:0;border-left:0}
+.menu-col:last-child{padding-right:0}
+
+/* menu-group: a titled block of items */
+.menu-group{padding-bottom:36px}
+.menu-group__head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:14px}
+.menu-group__title{font-size:clamp(26px,2.4vw,32px);font-weight:600;letter-spacing:-.01em;line-height:1.1}
+.menu-group__subtitle{margin:22px 0 8px;font-size:19px;font-weight:600}
+
+/* size-key: "Sun / Moon" column heads */
+.size-key{display:grid;grid-template-columns:repeat(2,var(--size-w));flex:none;text-align:right;font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+
+/* pill */
+.pill{display:inline-block;margin:14px 0 6px;padding:3px 12px;border:1px solid currentColor;border-radius:99px;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+
+/* price-row: one item. Two price slots by default. */
+.price-row{display:grid;grid-template-columns:1fr repeat(2,var(--size-w));align-items:baseline;column-gap:0;padding-block:5px;font-size:19px}
+.price-row__name{min-width:0}
+.price-row__value{text-align:right;font-variant-numeric:tabular-nums}
+.price-row__value:first-of-type{grid-column:2}
+.price-row__value:last-of-type{grid-column:3}
+.price-row--moon-only .price-row__value{grid-column:3}   /* only the larger size is offered */
+.price-row--single{grid-template-columns:1fr var(--size-w)}
+.price-row--single .price-row__value{grid-column:2}      /* one price, no sizes */
+
+/* dish-grid + dish: food cards */
+.dish-section{margin-top:8px;padding-block:40px 20px}
+.dish-section__title{font-size:clamp(30px,3.4vw,40px);font-weight:600;line-height:1.1;margin-bottom:6px}
+.dish-section__lead{margin-bottom:24px;font-size:14px;color:var(--c-muted)}
+.dish-grid{display:grid;grid-template-columns:repeat(3,1fr);margin-bottom:40px;border:1px solid var(--c-rule);background:var(--c-card)}
+.dish-grid--two{grid-template-columns:repeat(2,1fr)}
+.dish{padding:22px;border-left:1px solid var(--c-rule)}
+.dish:first-child{border-left:0}
+.dish__photo{aspect-ratio:1;background:var(--c-accent);border:1px solid var(--c-ink);overflow:hidden}
+.dish__photo img{display:block;width:100%;height:100%;object-fit:cover}
+.dish__head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:18px 0 6px}
+.dish__name{font-size:23px;font-weight:400}
+.dish__price{font-size:22px;font-style:italic;white-space:nowrap}
+.dish__desc{font-size:12px;letter-spacing:.08em;text-transform:uppercase;line-height:1.6;color:var(--c-muted)}
+
+/* site-footer */
+.site-footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 24px;padding-block:22px 40px;font-size:16px;font-weight:400;font-style:normal;color:var(--c-ink);text-decoration:none}
+
+/* 5. Responsive modifiers -------------------------------------------------- */
+@media (max-width:980px){
+  .menu-grid{grid-template-columns:1fr 1fr}
+  .menu-col:nth-child(odd){padding-left:0;border-left:0;padding-right:var(--col-pad)}
+  .menu-col:nth-child(3){grid-column:1/-1;padding:28px 0 0;border-top:1px solid var(--c-rule)}
+  .dish-grid{grid-template-columns:1fr 1fr}
+  .dish-grid:not(.dish-grid--two) .dish:nth-child(3){grid-column:1/-1;display:grid;grid-template-columns:minmax(0,260px) 1fr;gap:0 22px;align-items:center;border-left:0;border-top:1px solid var(--c-rule)}
+  .dish-grid:not(.dish-grid--two) .dish:nth-child(3) .dish__head{margin-top:0}
+}
+@media (max-width:640px){
+  .menu-grid{grid-template-columns:1fr}
+  .menu-col,.menu-col:nth-child(n){grid-column:auto;padding:28px 0 0;border-left:0;border-top:1px solid var(--c-rule)}
+  .menu-col:first-child{padding-top:0;border-top:0}
+  .price-row{font-size:18px}
+  .dish-grid,.dish-grid--two{grid-template-columns:1fr}
+  .dish,.dish-grid:not(.dish-grid--two) .dish:nth-child(3){display:block;padding:18px;border-left:0;border-top:1px solid var(--c-rule)}
+  .dish:first-child{border-top:0}
+  .dish__photo{aspect-ratio:16/10}
+}
+@media print{.site-nav{display:none}}
+</style>
+</head>
+<body>
+
+<header class="site-header l-rule-bottom">
+  <div class="l-container site-header__inner">
+    <h1 class="site-header__brand">whenever café</h1>
+  </div>
+</header>
+
+<nav class="site-nav" aria-label="Menu sections">
+  <div class="l-container">
+    <ul class="site-nav__list">
+      <li><a class="site-nav__link" href="#coffee">Coffee</a></li>
+      <li><a class="site-nav__link" href="#non-coffee">Non-coffee</a></li>
+      <li><a class="site-nav__link" href="#matcha">Matcha</a></li>
+      <li><a class="site-nav__link" href="#refreshers">Refreshers</a></li>
+      <li><a class="site-nav__link" href="#tea">Tea</a></li>
+      <li><a class="site-nav__link" href="#blended">Blended brew</a></li>
+      <li><a class="site-nav__link" href="#rice-meals">Rice meals</a></li>
+      <li><a class="site-nav__link" href="#snacks">Snacks</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main class="l-container">
+  <div class="menu-grid">
+
+    <div class="menu-col">
+      <section class="menu-group" id="coffee">
+        <div class="menu-group__head"><h2 class="menu-group__title">coffee</h2><div class="size-key"><span>Sun</span><span>Moon</span></div></div>
+        <ul>
+          <li class="price-row"><span class="price-row__name">americano</span><span class="price-row__value">99</span><span class="price-row__value">109</span></li>
+          <li class="price-row"><span class="price-row__name">caramel macchiato</span><span class="price-row__value">154</span><span class="price-row__value">164</span></li>
+          <li class="price-row"><span class="price-row__name">oat latte</span><span class="price-row__value">139</span><span class="price-row__value">149</span></li>
+          <li class="price-row"><span class="price-row__name">spanish oat latte</span><span class="price-row__value">159</span><span class="price-row__value">169</span></li>
+          <li class="price-row"><span class="price-row__name">salted caramel latte</span><span class="price-row__value">164</span><span class="price-row__value">174</span></li>
+          <li class="price-row price-row--moon-only"><span class="price-row__name">sea salt latte</span><span class="price-row__value">189</span></li>
+          <li class="price-row"><span class="price-row__name">cafe mocha</span><span class="price-row__value">174</span><span class="price-row__value">204</span></li>
+          <li class="price-row"><span class="price-row__name">cappuccino</span><span class="price-row__value">139</span><span class="price-row__value">149</span></li>
+        </ul>
+      </section>
+
+      <section class="menu-group" id="signatures">
+        <div class="menu-group__head"><h2 class="menu-group__title">signatures</h2><div class="size-key"><span>Sun</span><span>Moon</span></div></div>
+        <ul>
+          <li class="price-row price-row--moon-only"><span class="price-row__name">ember’s masterpiece</span><span class="price-row__value">229</span></li>
+        </ul>
+        <h3 class="menu-group__subtitle">customize your favorite drink</h3>
+        <ul>
+          <li class="price-row price-row--single"><span class="price-row__name">add shot</span><span class="price-row__value">30</span></li>
+          <li class="price-row price-row--single"><span class="price-row__name">add syrup</span><span class="price-row__value">15</span></li>
+          <li class="price-row price-row--single"><span class="price-row__name">add sea salt</span><span class="price-row__value">60</span></li>
+          <li class="price-row price-row--single"><span class="price-row__name">add breve</span><span class="price-row__value">50</span></li>
+        </ul>
+      </section>
+    </div>
+
+    <div class="menu-col">
+      <section class="menu-group" id="non-coffee">
+        <div class="menu-group__head"><h2 class="menu-group__title">non-coffee</h2><div class="size-key"><span>Sun</span><span>Moon</span></div></div>
+        <ul>
+          <li class="price-row"><span class="price-row__name">original chocolate</span><span class="price-row__value">144</span><span class="price-row__value">159</span></li>
+          <li class="price-row price-row--moon-only"><span class="price-row__name">strawberry choco</span><span class="price-row__value">174</span></li>
+          <li class="price-row price-row--moon-only"><span class="price-row__name">mint chocolate bomb</span><span class="price-row__value">164</span></li>
+          <li class="price-row price-row--moon-only"><span class="price-row__name">strawberry milk</span><span class="price-row__value">169</span></li>
+          <li class="price-row price-row--moon-only"><span class="price-row__name">blueberry milk</span><span class="price-row__value">174</span></li>
+          <li class="price-row price-row--moon-only"><span class="price-row__name">ube sea salt</span><span class="price-row__value">174</span></li>
+        </ul>
+      </section>
+
+      <section class="menu-group" id="matcha">
+        <div class="menu-group__head"><h2 class="menu-group__title">matcha series</h2><div class="size-key"><span>Sun</span><span>Moon</span></div></div>
+        <ul>
+          <li class="price-row price-row--moon-only"><span class="price-row__name">sea salt matcha latte</span><span class="price-row__value">189</span></li>
+          <li class="price-row price-row--moon-only"><span class="price-row__name">pure matcha latte</span><span class="price-row__value">169</span></li>
+          <li class="price-row price-row--moon-only"><span class="price-row__name">blueberry matcha</span><span class="price-row__value">179</span></li>
+          <li class="price-row price-row--moon-only"><span class="price-row__name">strawberry matcha</span><span class="price-row__value">179</span></li>
+        </ul>
+      </section>
+
+      <section class="menu-group" id="refreshers">
+        <div class="menu-group__head"><h2 class="menu-group__title">refreshers</h2><div class="size-key"><span>Sun</span><span>Moon</span></div></div>
+        <ul>
+          <li class="price-row price-row--moon-only"><span class="price-row__name">strawberry soda</span><span class="price-row__value">164</span></li>
+          <li class="price-row price-row--moon-only"><span class="price-row__name">blueberry soda</span><span class="price-row__value">164</span></li>
+          <li class="price-row price-row--moon-only"><span class="price-row__name">peach-berry</span><span class="price-row__value">144</span></li>
+        </ul>
+      </section>
+    </div>
+
+    <div class="menu-col">
+      <section class="menu-group" id="tea">
+        <div class="menu-group__head"><h2 class="menu-group__title">tea</h2><div class="size-key"><span>Sun</span><span>Moon</span></div></div>
+        <ul>
+          <li class="price-row"><span class="price-row__name">green tea</span><span class="price-row__value">114</span><span class="price-row__value">134</span></li>
+          <li class="price-row"><span class="price-row__name">peppermint tea</span><span class="price-row__value">114</span><span class="price-row__value">194</span></li>
+        </ul>
+      </section>
+
+      <section class="menu-group" id="blended">
+        <div class="menu-group__head"><h2 class="menu-group__title">blended brew</h2></div>
+        <span class="pill">Coffee based</span>
+        <ul>
+          <li class="price-row price-row--single"><span class="price-row__name">midnight java</span><span class="price-row__value">214</span></li>
+          <li class="price-row price-row--single"><span class="price-row__name">ivory crush</span><span class="price-row__value">194</span></li>
+        </ul>
+        <span class="pill">Non-coffee based</span>
+        <ul>
+          <li class="price-row price-row--single"><span class="price-row__name">choco reverie</span><span class="price-row__value">184</span></li>
+          <li class="price-row price-row--single"><span class="price-row__name">biscoff charm</span><span class="price-row__value">199</span></li>
+          <li class="price-row price-row--single"><span class="price-row__name">matcha muse</span><span class="price-row__value">169</span></li>
+          <li class="price-row price-row--single"><span class="price-row__name">rosé berry</span><span class="price-row__value">174</span></li>
+          <li class="price-row price-row--single"><span class="price-row__name">blue serenade</span><span class="price-row__value">174</span></li>
+          <li class="price-row price-row--single"><span class="price-row__name">caramel eclat</span><span class="price-row__value">169</span></li>
+          <li class="price-row price-row--single"><span class="price-row__name">ube amour</span><span class="price-row__value">139</span></li>
+        </ul>
+      </section>
+    </div>
+  </div>
+
+  <section class="dish-section l-rule-top" id="rice-meals">
+    <h2 class="dish-section__title">Rice Meals</h2>
+    <p class="dish-section__lead">Served over steamed rice.</p>
+    <div class="dish-grid">
+      <article class="dish"><div class="dish__photo"><img src="Meals/chickenpastil.webp" alt="Chicken Pastil"></div>
+        <div class="dish__head"><h3 class="dish__name">Chicken Pastil</h3><span class="dish__price">₱114</span></div>
+        <p class="dish__desc">Shredded savory chicken over steamed rice</p></article>
+      <article class="dish"><div class="dish__photo"><img src="Meals/porkadobo.webp" alt="Pork Adobo"></div>
+        <div class="dish__head"><h3 class="dish__name">Pork Adobo</h3><span class="dish__price">₱139</span></div>
+        <p class="dish__desc">Braised pork belly in soy-vinegar glaze</p></article>
+      <article class="dish"><div class="dish__photo"><img src="Meals/kilayen.webp" alt="Pork Kilayen"></div>
+        <div class="dish__head"><h3 class="dish__name">Pork Kilayen</h3><span class="dish__price">₱139</span></div>
+        <p class="dish__desc">Kapampangan diced pork in vinegar &amp; spices</p></article>
+    </div>
+
+    <h2 class="dish-section__title" id="snacks">Sharing &amp; Snacks</h2>
+    <p class="dish-section__lead">Good for the table.</p>
+    <div class="dish-grid dish-grid--two">
+      <article class="dish"><div class="dish__photo"><img src="Meals/partybox.webp" alt="Whenever Party Box"></div>
+        <div class="dish__head"><h3 class="dish__name">Whenever Party Box</h3><span class="dish__price">₱494</span></div>
+        <p class="dish__desc">Criss cross fries, chicken nuggets, potato wedges</p></article>
+      <article class="dish"><div class="dish__photo"><img src="Meals/beefnachos.webp" alt="Beef Nachos"></div>
+        <div class="dish__head"><h3 class="dish__name">Beef Nachos</h3><span class="dish__price">₱199</span></div>
+        <p class="dish__desc">Crispy tortilla chips, seasoned beef, melted cheddar</p></article>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer l-container l-rule-top">
+  <span>whenever café</span>
+  <span>Open daily 8:00 am – 11:00 pm at 3rd floor, One Crowne Plaza Bldg., Plaza Burgos, Guagua, Pampanga</span>
+</footer>
+
+</body>
+</html>
