@@ -50,7 +50,7 @@ ul{list-style:none}
 .site-header__brand{font-size:clamp(46px,9vw,92px);font-weight:400;line-height:.95;letter-spacing:-.02em}
 
 /* site-nav */
-.site-nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--c-bg);border-bottom:1px solid var(--c-hair)}
+.site-nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--c-bg)}
 .site-nav__list{display:flex;gap:4px 22px;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
 .site-nav__list::-webkit-scrollbar{display:none}
 .site-nav__link{display:block;padding:16px 0;font-size:15px;color:var(--c-muted);text-decoration:none}
@@ -326,29 +326,68 @@ ul{list-style:none}
   const navLinks = [...document.querySelectorAll('.site-nav__link')];
   const sections = navLinks.map(link => document.querySelector(link.getAttribute('href'))).filter(Boolean);
   let lastId = '';
+  let manualLockId = '';
+  let unlockTimer = null;
 
-  function updateActiveNav() {
-    const offset = 110;
-    let current = sections[0];
-    for (const sec of sections) {
-      if (sec.getBoundingClientRect().top <= offset) current = sec;
-    }
-    if (window.innerHeight + window.scrollY >= document.body.offsetHeight - 4) {
-      current = sections[sections.length - 1];
-    }
-
-    const currentId = current ? current.id : '';
-    if (currentId === lastId) return;
-    lastId = currentId;
-
+  function setActiveLink(id) {
+    if (!id || id === lastId) return;
+    lastId = id;
     navLinks.forEach(link => {
-      const active = link.getAttribute('href') === '#' + currentId;
+      const active = link.getAttribute('href') === '#' + id;
       link.classList.toggle('is-active', active);
       if (active && navList) {
         const targetLeft = link.offsetLeft - (navList.clientWidth / 2) + (link.offsetWidth / 2);
         navList.scrollTo({ left: targetLeft, behavior: 'smooth' });
       }
     });
+  }
+
+  navLinks.forEach(link => {
+    link.addEventListener('click', () => {
+      const targetId = link.getAttribute('href').slice(1);
+      manualLockId = targetId;
+      setActiveLink(targetId);
+      clearTimeout(unlockTimer);
+      unlockTimer = setTimeout(() => {
+        manualLockId = '';
+      }, 900);
+    });
+  });
+
+  ['wheel', 'touchstart'].forEach(evt => {
+    window.addEventListener(evt, () => {
+      manualLockId = '';
+    }, { passive: true });
+  });
+
+  function updateActiveNav() {
+    if (manualLockId) {
+      setActiveLink(manualLockId);
+      return;
+    }
+
+    if (window.scrollY < 40) {
+      setActiveLink(sections[0]?.id || 'coffee');
+      return;
+    }
+
+    const offset = 120;
+    let current = sections[0];
+    let bestTop = -Infinity;
+
+    for (const sec of sections) {
+      const top = sec.getBoundingClientRect().top;
+      if (top <= offset && top >= bestTop) {
+        bestTop = top;
+        current = sec;
+      }
+    }
+
+    if (window.innerHeight + window.scrollY >= document.body.offsetHeight - 4) {
+      current = sections[sections.length - 1];
+    }
+
+    if (current) setActiveLink(current.id);
   }
 
   window.addEventListener('scroll', updateActiveNav, { passive: true });
